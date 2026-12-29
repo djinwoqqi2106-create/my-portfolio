@@ -5,6 +5,7 @@ import { CharacterCard } from './components/CharacterCard';
 import { CharacterProfileModal } from './components/CharacterProfileModal';
 import { DiaryHero } from './components/DiaryHero';
 import { FloatingMusicPlayer } from './components/FloatingMusicPlayer';
+import { WelcomePage } from './components/WelcomePage';
 import { CHARACTER_CATEGORIES, DEFAULT_CHARACTERS } from './data/characters';
 import type { CharacterCategory, CharacterProfile } from './types/character';
 
@@ -44,6 +45,22 @@ export default function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
+  const [isEntered, setIsEntered] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem('omeomeo_entered_diary_v1') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleEnterDiary = () => {
+    setIsEntered(true);
+    try {
+      window.sessionStorage.setItem('omeomeo_entered_diary_v1', 'true');
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     try {
@@ -175,8 +192,10 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Top Navigation Bar with 4 items visible on mobile & desktop (no 'Cách chọn') */}
+    <>
+      {!isEntered && <WelcomePage onEnter={handleEnterDiary} />}
+      <div className="min-h-screen flex flex-col">
+        {/* Top Navigation Bar with 4 items visible on mobile & desktop (no 'Cách chọn') */}
       <header className="sticky top-0 z-40 border-b border-[#dfdad8] bg-[#f8f2f0]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           {/* Brand Wordmark */}
@@ -593,8 +612,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Draggable Music Note Player */}
-      <FloatingMusicPlayer />
+      {/* Floating Draggable Music Note Player - only shown on main website */}
+      {isEntered && <FloatingMusicPlayer />}
     </div>
+    </>
   );
 }
