@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f2f0;
+  --foreground: #2e2429;
+  --card: #f3edeb;
+  --card-paper: #fffaf4;
+  --primary: #c58297;
+  --primary-dark: #9e6879;
+  --berry: #552239;
+  --berry-muted: #86405e;
+  --berry-title: #b65d7d;
+  --secondary: #eee8e6;
+  --muted-foreground: #7a6b6f;
+  --accent: #9a7b6a;
+  --border: #dfdad8;
+  --diary-border: #edd3d9;
+  --diary-line: #eaced7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Onest', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: var(--primary);
+  }
+}
+
+.font-display {
+  font-family: 'Nunito', ui-rounded, system-ui, sans-serif;
+}
+
+/* Spiral-bound lined diary hero paper */
+.diary-paper-bg {
+  background:
+    repeating-linear-gradient(transparent 0 27px, var(--diary-line) 27px 28px) 0 18px,
+    var(--card-paper);
+  border: 1px solid var(--diary-border);
+  border-radius: 14px 26px 26px 14px;
+  box-shadow:
+    0 5px 0 -1px #f3dce2,
+    0 10px 0 -3px #f8e7eb,
+    0 14px 26px rgba(116, 58, 76, 0.12);
+}
+
+.diary-lined-note {
+  background:
+    repeating-linear-gradient(transparent 0 29px, rgba(234, 206, 215, 0.55) 29px 30px) 0 6px,
+    var(--card-paper);
+}
+
+.diary-ring {
+  background: linear-gradient(#b98090, #fce4eb 32%, #edb9c8 59%, #bd8193);
+  border: 1px solid #b27b89;
+  border-radius: 999px;
+  position: relative;
+  transform: rotate(-7deg);
+  box-shadow: 0 2px 2px rgba(95, 57, 69, 0.18);
+}
+
+.diary-ring::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: #805f68;
+  border-radius: 40%;
+  width: 0.6rem;
+  inset: -0.19rem -0.25rem -0.19rem auto;
+}
+
+.diary-title-text {
+  color: var(--berry-title);
+  letter-spacing: -0.03em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.13em #fff9fc;
+  text-shadow:
+    0 0.08em #df9ab3,
+    0 0.13em #eeb9cd,
+    0 0.18em 0.16em rgba(157, 66, 104, 0.19);
+}
+
+.cloud-cat-mark {
+  vertical-align: -0.02em;
+  fill: #ffe0ec;
+  stroke: currentColor;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter:
+    drop-shadow(0.035em 0 #fff9fc)
+    drop-shadow(-0.035em 0 #fff9fc)
+    drop-shadow(0 0.035em #fff9fc)
+    drop-shadow(0 0.075em #df9ab3);
+  width: 0.62em;
+  height: 0.62em;
+  margin-inline: 0.02em 0.04em;
+  display: inline-block;
+}
+
+/* Gentle wave animations - soft, calm like rolling waves */
+@keyframes diary-wave {
+  0%, 100% {
+    transform: translateY(0.5px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes diary-title-wave {
+  0%, 100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes footer-breeze {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes cloud-fall {
+  0% {
+    transform: translate3d(-50%, -40px, 0) rotate(var(--tilt, 0deg));
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--sway, 18px)), 102dvh, 0) rotate(calc(var(--tilt, 0deg) + 28deg));
+    opacity: 0;
+  }
+}
+
+@keyframes nav-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-nav-marquee {
+  display: flex;
+  width: max-content;
+  animation: nav-marquee 24s linear infinite;
+}
+
+.animate-nav-marquee:hover {
+  animation-play-state: paused;
+}
+
+.diary-wave {
+  display: inline-block;
+  animation: diary-wave 6.5s ease-in-out calc(var(--wave-step, 0) * -0.28s) infinite;
+}
+
+.diary-title-wave {
+  display: inline-block;
+  animation: diary-title-wave 6.5s ease-in-out calc(var(--wave-step, 0) * -0.28s) infinite;
+}
+
+.footer-wave-word {
+  display: inline-block;
+  animation: footer-breeze 5.2s ease-in-out var(--wave-delay, 0s) infinite;
+}
+
+.cloud-fall-item {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  animation: cloud-fall var(--duration, 14s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Smooth Profile Detail Modal Transitions (compositor-only: transform & opacity) */
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modal-panel-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+}
+
+@keyframes profile-content-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.28);
+  }
+  65% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-modal-backdrop-in {
+  animation: modal-backdrop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-backdrop-out {
+  animation: modal-backdrop-out 180ms ease-in forwards;
+}
+
+.animate-modal-panel-in {
+  animation: modal-panel-in 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-panel-out {
+  animation: modal-panel-out 180ms ease-in forwards;
+}
+
+.animate-profile-content {
+  animation: profile-content-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-heart-pop {
+  animation: heart-pop 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-wave,
+  .diary-title-wave,
+  .footer-wave-word,
+  .animate-modal-backdrop-in,
+  .animate-modal-backdrop-out,
+  .animate-modal-panel-in,
+  .animate-modal-panel-out,
+  .animate-profile-content,
+  .animate-heart-pop,
+  .animate-nav-marquee {
+    animation: none;
+  }
+
+  .cloud-fall-layer {
+    display: none;
+  }
+}

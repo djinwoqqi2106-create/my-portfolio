@@ -1,0 +1,6 @@
+{
+  "name": "Ổ Meo Meo — Hồ Sơ Nhân Vật",
+  "description": "Cuốn nhật kí bí mật lưu giữ bộ sưu tập nhân vật cá nhân — xem tên, tên nhân vật và tin nhắn mở đầu của từng hồ sơ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
