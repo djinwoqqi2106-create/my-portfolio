@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Cat, Check, ChevronDown, ChevronUp, Heart, Search, X } from 'lucide-react';
+import { Bell, Cat, Check, ChevronDown, ChevronUp, Heart, Search, X } from 'lucide-react';
 import { AddCharacterModal } from './components/AddCharacterModal';
+import { AnnouncementView } from './components/AnnouncementView';
 import { CharacterCard } from './components/CharacterCard';
 import { CharacterProfileModal } from './components/CharacterProfileModal';
 import { DiaryHero } from './components/DiaryHero';
@@ -41,6 +42,7 @@ export default function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterTab>('Tất cả');
+  const [mainView, setMainView] = useState<'announcements' | 'characters'>('characters');
   const [openedCharacterId, setOpenedCharacterId] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
@@ -185,17 +187,11 @@ export default function App() {
     ...CHARACTER_CATEGORIES,
   ];
 
-  const headerTabs: FilterTab[] = [
-    'Tất cả',
-    ...CHARACTER_CATEGORIES,
-    'Yêu thích',
-  ];
-
   return (
     <>
       {!isEntered && <WelcomePage onEnter={handleEnterDiary} />}
       <div className="min-h-screen flex flex-col">
-        {/* Top Navigation Bar with 4 items visible on mobile & desktop (no 'Cách chọn') */}
+        {/* Top Navigation Bar with Thông báo từ Meo Tổng, Tập đoàn Meo Thị, Yêu thích */}
       <header className="sticky top-0 z-40 border-b border-[#dfdad8] bg-[#f8f2f0]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           {/* Brand Wordmark */}
@@ -206,85 +202,118 @@ export default function App() {
             con mèo kêu sao??
           </a>
 
-          {/* Header navigation filter tabs */}
+          {/* Main Navigation Buttons */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-            {headerTabs.map((tab) => {
-              const isActive = activeFilter === tab;
-              const favSuffix =
-                tab === 'Yêu thích' && favoriteIds.length > 0
-                  ? ` (${favoriteIds.length})`
-                  : '';
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => {
-                    setActiveFilter(tab);
-                    const el = document.getElementById('danh-sach-nhan-vat');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className={`h-8 rounded-lg px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    isActive
-                      ? 'bg-[#b65d7d] text-white shadow-xs'
-                      : 'bg-[#eee8e6] text-[#6e5f63] hover:text-[#2e2429]'
-                  }`}
-                >
-                  {tab}
-                  {favSuffix}
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              onClick={() => {
+                setMainView('announcements');
+                const el = document.getElementById('bo-suu-tap');
+                el?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className={`h-9 px-3.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 ${
+                mainView === 'announcements'
+                  ? 'bg-[#b65d7d] text-white shadow-md'
+                  : 'bg-[#eee8e6] text-[#6e5f63] hover:bg-[#e4dbd8] hover:text-[#2e2429]'
+              }`}
+            >
+              <Bell className="w-4 h-4" />
+              <span>Thông báo từ Meo Tổng</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMainView('characters');
+                setActiveFilter('Tất cả');
+                const el = document.getElementById('bo-suu-tap');
+                el?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className={`h-9 px-3.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 ${
+                mainView === 'characters' && activeFilter !== 'Yêu thích'
+                  ? 'bg-[#b65d7d] text-white shadow-md'
+                  : 'bg-[#eee8e6] text-[#6e5f63] hover:bg-[#e4dbd8] hover:text-[#2e2429]'
+              }`}
+            >
+              <Cat className="w-4 h-4" />
+              <span>Tập đoàn Meo Thị</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMainView('characters');
+                setActiveFilter('Yêu thích');
+                const el = document.getElementById('danh-sach-nhan-vat');
+                el?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className={`h-9 px-3.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 ${
+                mainView === 'characters' && activeFilter === 'Yêu thích'
+                  ? 'bg-[#b65d7d] text-white shadow-md'
+                  : 'bg-[#eee8e6] text-[#6e5f63] hover:bg-[#e4dbd8] hover:text-[#2e2429]'
+              }`}
+            >
+              <Heart className="w-4 h-4" />
+              <span>Yêu thích {favoriteIds.length > 0 ? `(${favoriteIds.length})` : ''}</span>
+            </button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
       <main id="bo-suu-tap" className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
-        {/* Spiral Diary & Cloud Hero */}
-        <DiaryHero />
+        {mainView === 'announcements' ? (
+          <AnnouncementView
+            characters={allCharacters}
+            onSelectCharacter={(id) => setOpenedCharacterId(id)}
+          />
+        ) : (
+          <>
+            {/* Spiral Diary & Cloud Hero */}
+            <DiaryHero />
 
-        {/* Chosen Character Confirmation Strip */}
-        {chosenCharacter && (
-          <section
-            aria-label="Nhân vật đang chọn"
-            className="mt-4 flex flex-col gap-3 rounded-2xl border border-[#edd3d9] bg-[#fffaf4] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div className="flex min-w-0 items-center gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff1f7] text-[#86405e] border border-[#edd3d9]">
-                <Check className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs text-[#7a6b6f]">
-                  Nhân vật bạn đang chọn · {chosenCharacter.category}
-                </p>
-                <p className="truncate text-sm sm:text-base font-semibold text-[#2e2429]">
-                  {chosenCharacter.characterName}{' '}
-                  <span className="font-normal text-[#7a6b6f]">
-                    — {chosenCharacter.name}
-                  </span>
-                </p>
-              </div>
-            </div>
+            {/* Chosen Character Confirmation Strip */}
+            {chosenCharacter && (
+              <section
+                aria-label="Nhân vật đang chọn"
+                className="mt-4 flex flex-col gap-3 rounded-2xl border border-[#edd3d9] bg-[#fffaf4] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff1f7] text-[#86405e] border border-[#edd3d9]">
+                    <Check className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#7a6b6f]">
+                      Nhân vật bạn đang chọn · {chosenCharacter.category}
+                    </p>
+                    <p className="truncate text-sm sm:text-base font-semibold text-[#2e2429]">
+                      {chosenCharacter.characterName}{' '}
+                      <span className="font-normal text-[#7a6b6f]">
+                        — {chosenCharacter.name}
+                      </span>
+                    </p>
+                  </div>
+                </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setOpenedCharacterId(chosenCharacter.id)}
-                className="h-10 rounded-xl border border-[#edd3d9] bg-[#f8f2f0] px-4 text-xs sm:text-sm font-semibold text-[#552239] transition-colors hover:border-[#c58297] hover:bg-[#fff1f7] whitespace-nowrap shrink-0"
-              >
-                Mở hồ sơ
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCharacterId(null)}
-                aria-label="Bỏ chọn nhân vật hiện tại"
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-[#7a6b6f] transition-colors hover:bg-[#eee8e6] hover:text-[#2e2429]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          </section>
-        )}
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setOpenedCharacterId(chosenCharacter.id)}
+                    className="h-10 rounded-xl border border-[#edd3d9] bg-[#f8f2f0] px-4 text-xs sm:text-sm font-semibold text-[#552239] transition-colors hover:border-[#c58297] hover:bg-[#fff1f7] whitespace-nowrap shrink-0"
+                  >
+                    Mở hồ sơ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCharacterId(null)}
+                    aria-label="Bỏ chọn nhân vật hiện tại"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl text-[#7a6b6f] transition-colors hover:bg-[#eee8e6] hover:text-[#2e2429]"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </section>
+            )}
 
         {/* Character Selection Gallery */}
         <section
@@ -293,35 +322,54 @@ export default function App() {
           className="py-8 sm:py-12"
         >
           {/* Section Title & Count */}
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2
-                id="gallery-heading"
-                className="inline-flex items-center gap-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#2e2429]"
-              >
-                <span>Buffet chọn chồng</span>
-                <Cat className="h-6 w-6 text-[#b65d7d]" aria-hidden="true" />
-              </h2>
-              <p className="mt-1 flex items-center gap-1.5 text-sm sm:text-base text-[#7a6b6f]">
-                <span>Nhấp vào từng chủ đề để lựa chồng đơn giản hơn nhé</span>
-                <Heart className="h-4 w-4 fill-[#c55a7e] text-[#c55a7e]" aria-hidden="true" />
-              </p>
-            </div>
-            <div className="flex items-center gap-4 whitespace-nowrap">
-              {activeFilter === 'Yêu thích' && favoriteIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setFavoriteIds([])}
-                  className="text-xs font-medium text-[#86405e] hover:underline underline-offset-4 transition-colors"
+          {activeFilter !== 'Yêu thích' ? (
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2
+                  id="gallery-heading"
+                  className="inline-flex items-center gap-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#2e2429]"
                 >
-                  Xóa hết yêu thích
-                </button>
-              )}
-              <p className="text-sm text-[#7a6b6f] tabular-nums">
-                Hiển thị {filteredCharacters.length} / {allCharacters.length} hồ sơ
-              </p>
+                  <span>Buffet chọn chồng</span>
+                  <Cat className="h-6 w-6 text-[#b65d7d]" aria-hidden="true" />
+                </h2>
+                <p className="mt-1 flex items-center gap-1.5 text-sm sm:text-base text-[#7a6b6f]">
+                  <span>Nhấp vào từng chủ đề để lựa chồng đơn giản hơn nhé</span>
+                  <Heart className="h-4 w-4 fill-[#c55a7e] text-[#c55a7e]" aria-hidden="true" />
+                </p>
+              </div>
+              <div className="flex items-center gap-4 whitespace-nowrap">
+                <p className="text-sm text-[#7a6b6f] tabular-nums">
+                  Hiển thị {filteredCharacters.length} / {allCharacters.length} hồ sơ
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2
+                  id="gallery-heading"
+                  className="inline-flex items-center gap-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#2e2429]"
+                >
+                  <span>Hồ sơ yêu thích</span>
+                  <Heart className="h-6 w-6 fill-[#c55a7e] text-[#c55a7e]" aria-hidden="true" />
+                </h2>
+              </div>
+              <div className="flex items-center gap-4 whitespace-nowrap">
+                {favoriteIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setFavoriteIds([])}
+                    className="text-xs font-medium text-[#86405e] hover:underline underline-offset-4 transition-colors"
+                  >
+                    Xóa hết yêu thích
+                  </button>
+                )}
+                <p className="text-sm text-[#7a6b6f] tabular-nums">
+                  Hiển thị {filteredCharacters.length} hồ sơ
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Search & Interactive Filter Controls */}
           <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -352,56 +400,58 @@ export default function App() {
             </div>
 
             {/* Interactive Segmented Filter Tabs */}
-            <div
-              role="tablist"
-              aria-label="Lọc theo nhóm nhân vật"
-              className="flex flex-wrap items-center gap-1 rounded-xl bg-[#eee8e6] p-1"
-            >
-              {(isFilterExpanded ? galleryFilterTabs : galleryFilterTabs.slice(0, 3)).map((tab) => {
-                const isActive = activeFilter === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => {
-                      setActiveFilter(tab);
-                      const el = document.getElementById('danh-sach-nhan-vat');
-                      el?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className={`h-9 rounded-lg px-3.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c58297] ${
-                      isActive
-                        ? 'bg-[#fffaf4] text-[#552239] shadow-xs'
-                        : 'text-[#6e5f63] hover:text-[#2e2429]'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              })}
+            {activeFilter !== 'Yêu thích' && (
+              <div
+                role="tablist"
+                aria-label="Lọc theo nhóm nhân vật"
+                className="flex flex-wrap items-center gap-1 rounded-xl bg-[#eee8e6] p-1"
+              >
+                {(isFilterExpanded ? galleryFilterTabs : galleryFilterTabs.slice(0, 3)).map((tab) => {
+                  const isActive = activeFilter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setActiveFilter(tab);
+                        const el = document.getElementById('danh-sach-nhan-vat');
+                        el?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className={`h-9 rounded-lg px-3.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c58297] ${
+                        isActive
+                          ? 'bg-[#fffaf4] text-[#552239] shadow-xs'
+                          : 'text-[#6e5f63] hover:text-[#2e2429]'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
 
-              {galleryFilterTabs.length > 3 && (
-                <button
-                  type="button"
-                  onClick={() => setIsFilterExpanded((prev) => !prev)}
-                  aria-expanded={isFilterExpanded}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-dashed border-[#c58297]/70 bg-[#fff1f7]/70 px-3 text-xs sm:text-sm font-semibold text-[#86405e] transition-colors hover:border-[#b65d7d] hover:bg-[#fff1f7] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c58297]"
-                >
-                  {isFilterExpanded ? (
-                    <>
-                      <span>Thu gọn</span>
-                      <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                    </>
-                  ) : (
-                    <>
-                      <span>+{galleryFilterTabs.length - 3} mục</span>
-                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
+                {galleryFilterTabs.length > 3 && (
+                  <button
+                    type="button"
+                    onClick={() => setIsFilterExpanded((prev) => !prev)}
+                    aria-expanded={isFilterExpanded}
+                    className="inline-flex h-9 items-center gap-1 rounded-lg border border-dashed border-[#c58297]/70 bg-[#fff1f7]/70 px-3 text-xs sm:text-sm font-semibold text-[#86405e] transition-colors hover:border-[#b65d7d] hover:bg-[#fff1f7] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c58297]"
+                  >
+                    {isFilterExpanded ? (
+                      <>
+                        <span>Thu gọn</span>
+                        <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        <span>+{galleryFilterTabs.length - 3} mục</span>
+                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* 3-Column Editorial Profile Grid */}
@@ -494,6 +544,8 @@ export default function App() {
             </ul>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       {/* Footer matching reference wave aesthetic */}
