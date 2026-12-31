@@ -189,7 +189,7 @@ export function WelcomePage({ onEnter }: WelcomePageProps) {
             className="group relative inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-w-[240px] h-13 rounded-2xl bg-gradient-to-r from-[#ec4899] to-[#f43f5e] px-8 text-base font-bold text-white shadow-[0_8px_25px_rgba(236,72,153,0.4)] transition-all duration-300 hover:brightness-110 hover:shadow-[0_12px_32px_rgba(236,72,153,0.5)] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-[#f43f5e]/40 cursor-pointer"
           >
             <BookOpen className="w-5 h-5" />
-            <span>MỞ NHẬT KÍ</span>
+            <span>XEM NHẬT KÍ</span>
             <Heart className="w-4 h-4 fill-current transition-transform duration-300 group-hover:scale-125" />
           </button>
 

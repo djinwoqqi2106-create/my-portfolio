@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
-import { Cat, Heart, Pin, Sparkles, Bell, Dices, ArrowRight } from 'lucide-react';
+import { Cat, Heart, Pin, Sparkles, Bell } from 'lucide-react';
 import type { CharacterProfile } from '../types/character';
 
 interface AnnouncementViewProps {
   characters: CharacterProfile[];
   onSelectCharacter: (id: string) => void;
+  onOpenMoodModal: () => void;
 }
 
-export function AnnouncementView({ characters, onSelectCharacter }: AnnouncementViewProps) {
+export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
   const announcements = [
     {
       id: 1,
@@ -50,32 +50,6 @@ export function AnnouncementView({ characters, onSelectCharacter }: Announcement
       doodle: '🌿 𐔌՞ ܸ.ˬ.ܸ՞𐦯',
     },
   ];
-
-  // Character of the day state
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  useEffect(() => {
-    if (characters.length > 0) {
-      const initial = Math.floor(Math.random() * characters.length);
-      setCurrentIndex(initial);
-    }
-  }, [characters.length]);
-
-  const handleRandomize = () => {
-    if (characters.length <= 1) return;
-    setIsAnimating(true);
-    setTimeout(() => {
-      let nextIdx;
-      do {
-        nextIdx = Math.floor(Math.random() * characters.length);
-      } while (nextIdx === currentIndex && characters.length > 1);
-      setCurrentIndex(nextIdx);
-      setIsAnimating(false);
-    }, 250);
-  };
-
-  const currentCharacter = characters[currentIndex] ?? null;
 
   return (
     <div className="mx-auto w-full max-w-4xl py-8 sm:py-12 px-4 sm:px-6 animate-profile-content">
@@ -138,89 +112,33 @@ export function AnnouncementView({ characters, onSelectCharacter }: Announcement
         ))}
       </div>
 
-      {/* Character of the Day Widget */}
-      <div className="mt-12 rounded-[28px] border-2 border-[#edd3d9] bg-[#fffaf4] p-6 sm:p-8 shadow-[0_12px_35px_rgba(0,0,0,0.06)] relative overflow-hidden">
+      {/* Mood Character Recommendation Widget (Replacing Character of the Day) */}
+      <div className="mt-12 rounded-[28px] border-2 border-[#edd3d9] bg-[#fffaf4] p-6 sm:p-8 shadow-[0_12px_35px_rgba(0,0,0,0.06)] relative overflow-hidden text-center">
         {/* Decorative background sparkles */}
         <div className="absolute top-3 right-4 text-pink-300 opacity-60 pointer-events-none animate-pulse">✨</div>
         <div className="absolute bottom-4 left-4 text-pink-300 opacity-60 pointer-events-none animate-bounce">💖</div>
 
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#fff1f7] text-[#86405e] border border-[#edd3d9] text-xs font-bold uppercase tracking-wider mb-2 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#b65d7d]" />
-            <span>Character of the Day</span>
-          </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-[#2e2429] font-display flex items-center justify-center gap-2">
-            <span>✨ Nhân vật dành cho bạn hôm nay</span>
-          </h3>
-          <p className="mt-1 text-xs sm:text-sm text-[#7a6b6f]">
-            Một nhân vật thú vị đang chờ bạn khám phá!
-          </p>
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#fff1f7] text-[#86405e] border border-[#edd3d9] text-xs font-bold uppercase tracking-wider mb-2 shadow-xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#b65d7d]" />
+          <span>Gợi ý nhân vật hôm nay</span>
         </div>
+        <h3 className="text-xl sm:text-2xl font-extrabold text-[#2e2429] font-display">
+          🐾 Hôm nay meo thế nào?
+        </h3>
+        <p className="mt-1.5 text-xs sm:text-sm text-[#7a6b6f] max-w-md mx-auto">
+          "Một nhân vật dành riêng cho tâm trạng hôm nay của meo!" Hãy bấm vào nút bên dưới để chọn tâm trạng và nhận gợi ý ngẫu nhiên nhé.
+        </p>
 
-        {characters.length === 0 ? (
-          <div className="text-center py-8 text-sm text-[#7a6b6f]">
-            Hiện chưa có nhân vật nào để gợi ý. Hãy quay lại sau nhé!
-          </div>
-        ) : currentCharacter ? (
-          <div className={`flex flex-col md:flex-row items-center gap-6 sm:gap-8 transition-all duration-300 ${isAnimating ? 'opacity-0 scale-95 translate-y-2' : 'opacity-100 scale-100 translate-y-0'}`}>
-            {/* Character Avatar with Zoom effect */}
-            <div 
-              onClick={() => onSelectCharacter(currentCharacter.id)}
-              className="relative group cursor-pointer shrink-0 w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-[#edd3d9] shadow-md bg-white"
-            >
-              <img
-                src={currentCharacter.image}
-                alt={currentCharacter.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold backdrop-blur-[2px]">
-                Xem hồ sơ ↗
-              </div>
-            </div>
-
-            {/* Character Info */}
-            <div className="flex-1 min-w-0 text-center md:text-left">
-              <div className="inline-block px-3 py-1 rounded-full bg-[#fff1f7] text-[#86405e] border border-[#edd3d9] text-xs font-semibold mb-2">
-                🏷️ Thể loại: {Array.isArray(currentCharacter.category) ? currentCharacter.category.join(' / ') : currentCharacter.category || 'Chưa phân loại'}
-              </div>
-
-              <h4 
-                onClick={() => onSelectCharacter(currentCharacter.id)}
-                className="text-lg sm:text-xl font-bold text-[#2e2429] hover:text-[#b65d7d] cursor-pointer transition-colors truncate"
-              >
-                🌸 {currentCharacter.name}
-                {currentCharacter.characterName && currentCharacter.characterName !== currentCharacter.name && (
-                  <span className="font-normal text-[#7a6b6f] text-sm ml-1.5">({currentCharacter.characterName})</span>
-                )}
-              </h4>
-
-              <p className="mt-2 text-xs sm:text-sm text-[#7a6b6f] italic line-clamp-3 leading-relaxed bg-[#f8f2f0]/60 p-3.5 rounded-xl border border-[#dfdad8]">
-                "{currentCharacter.shortBio || currentCharacter.mood || currentCharacter.openingMessage?.slice(0, 150) || 'Một nhân vật tuyệt vời đang chờ bạn khám phá.'}"
-              </p>
-
-              {/* Action buttons */}
-              <div className="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
-                <button
-                  type="button"
-                  onClick={handleRandomize}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#eee8e6] text-[#552239] text-xs sm:text-sm font-semibold transition-all hover:bg-[#e4dbd8] hover:scale-105 shadow-xs focus-visible:outline-none"
-                >
-                  <Dices className={`w-4 h-4 text-[#b65d7d] ${isAnimating ? 'animate-spin' : ''}`} />
-                  <span>🎲 Gợi ý nhân vật</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectCharacter(currentCharacter.id)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#b65d7d] text-white text-xs sm:text-sm font-semibold transition-all hover:bg-[#9e4f6c] hover:scale-105 shadow-md focus-visible:outline-none"
-                >
-                  <span>Khám phá nhân vật</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        ) : null}
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={onOpenMoodModal}
+            className="group relative inline-flex items-center gap-2.5 rounded-2xl bg-[#b65d7d] px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-md transition-all hover:bg-[#9e4f6c] hover:scale-105 focus-visible:outline-none"
+          >
+            <Sparkles className="w-5 h-5 text-amber-200 animate-spin" />
+            <span>🐾 GỢI Ý NHÂN VẬT HÔM NAY</span>
+          </button>
+        </div>
       </div>
 
       {/* Cute Bottom Banner */}

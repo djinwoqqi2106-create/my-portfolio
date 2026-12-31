@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Bell, Cat, Check, ChevronDown, ChevronUp, Heart, Search, X } from 'lucide-react';
+import { Bell, Cat, Check, ChevronDown, ChevronUp, Heart, Search, Sparkles, X } from 'lucide-react';
 import { AddCharacterModal } from './components/AddCharacterModal';
 import { AnnouncementView } from './components/AnnouncementView';
 import { CharacterCard } from './components/CharacterCard';
 import { CharacterProfileModal } from './components/CharacterProfileModal';
 import { DiaryHero } from './components/DiaryHero';
 import { FloatingMusicPlayer } from './components/FloatingMusicPlayer';
+import { MoodCharacterModal } from './components/MoodCharacterModal';
+import { WelcomeBulletinModal } from './components/WelcomeBulletinModal';
 import { WelcomePage } from './components/WelcomePage';
 import { CHARACTER_CATEGORIES, DEFAULT_CHARACTERS } from './data/characters';
 import type { CharacterCategory, CharacterProfile } from './types/character';
@@ -42,10 +44,12 @@ export default function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterTab>('Tất cả');
-  const [mainView, setMainView] = useState<'announcements' | 'characters'>('characters');
+  const [mainView, setMainView] = useState<'announcements' | 'characters'>('announcements');
   const [openedCharacterId, setOpenedCharacterId] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
+  const [isMoodModalOpen, setIsMoodModalOpen] = useState(false);
+  const [isWelcomeBulletinOpen, setIsWelcomeBulletinOpen] = useState(false);
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
   const [isEntered, setIsEntered] = useState<boolean>(() => {
     try {
@@ -57,6 +61,7 @@ export default function App() {
 
   const handleEnterDiary = () => {
     setIsEntered(true);
+    setIsWelcomeBulletinOpen(true);
     try {
       window.sessionStorage.setItem('omeomeo_entered_diary_v1', 'true');
     } catch {
@@ -266,6 +271,7 @@ export default function App() {
           <AnnouncementView
             characters={allCharacters}
             onSelectCharacter={(id) => setOpenedCharacterId(id)}
+            onOpenMoodModal={() => setIsMoodModalOpen(true)}
           />
         ) : (
           <>
@@ -664,8 +670,22 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Draggable Music Note Player - only shown on main website */}
-      {isEntered && <FloatingMusicPlayer />}
+      {/* Welcome Bulletin Board Modal */}
+      <WelcomeBulletinModal
+        isOpen={isWelcomeBulletinOpen}
+        onClose={() => setIsWelcomeBulletinOpen(false)}
+      />
+
+      {/* Mood Character Recommendation Modal */}
+      <MoodCharacterModal
+        isOpen={isMoodModalOpen}
+        onClose={() => setIsMoodModalOpen(false)}
+        characters={allCharacters}
+        onSelectCharacter={(id) => setOpenedCharacterId(id)}
+      />
+
+      {/* Floating Draggable Music Note Player */}
+      <FloatingMusicPlayer showButton={true} />
     </div>
     </>
   );

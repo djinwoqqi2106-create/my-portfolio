@@ -25,12 +25,36 @@ const SONGS: Song[] = [
   },
   {
     id: 'song-4',
-    title: 'Fode Pra Karalho slowed - ???',
-    localAudioUrl: '/assets/aistudio/c9b423108ddadd107d8a0315bd16fef3_ab56e0b7.mp4',
+    title: 'No one noticed - The Marías',
+    localAudioUrl: '/assets/aistudio/f42895e841d63a73387413220e43d475_1150e85f.mp4',
+  },
+  {
+    id: 'song-5',
+    title: 'Mối quan hệ không tên 不知名关系 - Y55',
+    localAudioUrl: '/assets/aistudio/57950718b0efed42cafe78a82178b3cb_3f292b00.mp4',
+  },
+  {
+    id: 'song-6',
+    title: 'Qua ngày mai - Tiên Tiên',
+    localAudioUrl: '/assets/aistudio/ee4c540189515bd26699dbbcbb7a5faa_af9c668b.mp4',
+  },
+  {
+    id: 'song-7',
+    title: 'Take care - Youz',
+    localAudioUrl: '/assets/aistudio/6202cd020f2c08180e28043e93528e68_d46c4798.mp4',
+  },
+  {
+    id: 'song-8',
+    title: 'Only you - Yebit',
+    localAudioUrl: '/assets/aistudio/a494faba91e5a48a98e8015bbf8eba7c_3f06c395.mp4',
   },
 ];
 
-export function FloatingMusicPlayer() {
+interface FloatingMusicPlayerProps {
+  showButton?: boolean;
+}
+
+export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentSongIndex, setCurrentSongIndex] = useState<number>(() =>
     Math.floor(Math.random() * SONGS.length)
@@ -69,12 +93,11 @@ export function FloatingMusicPlayer() {
     audio.muted = isMuted;
     if (isPlaying) {
       audio.play().catch(() => {
-        // Browser autoplay restriction fallback: play on first user interaction
+        // Browser autoplay restriction fallback: play on first user interaction without changing song
         const handleFirstInteraction = () => {
           if (audio && isPlaying) {
             audio.play().catch(() => {
-              // If still blocked, fallback to next random track
-              playRandomNextSong();
+              // ignore if still blocked
             });
           }
           window.removeEventListener('click', handleFirstInteraction);
@@ -141,35 +164,39 @@ export function FloatingMusicPlayer() {
         src={activeSong.localAudioUrl}
         preload="auto"
         onEnded={playRandomNextSong}
-        onError={playRandomNextSong}
+        onError={() => {
+          // Do not jump song on load error
+        }}
       />
 
       {/* Draggable Floating Music Button */}
-      <div
-        style={{ left: `${position.x}px`, top: `${position.y}px` }}
-        className="fixed z-50 touch-none select-none cursor-grab active:cursor-grabbing"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-      >
-        <button
-          type="button"
-          onClick={() => {
-            if (!isDragging) {
-              setIsOpen(true);
-            }
-          }}
-          aria-label="Mở trình phát nhạc"
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#b65d7d] to-[#e8a7bf] text-white shadow-lg ring-2 ring-white/80 transition-transform hover:scale-105 focus-visible:outline-none"
+      {showButton && (
+        <div
+          style={{ left: `${position.x}px`, top: `${position.y}px` }}
+          className="fixed z-50 touch-none select-none cursor-grab active:cursor-grabbing"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
         >
-          <Music className={`h-6 w-6 ${isPlaying ? 'animate-bounce' : ''}`} />
-          {isPlaying && (
-            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[9px] font-bold text-white shadow">
-              ♫
-            </span>
-          )}
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (!isDragging) {
+                setIsOpen(true);
+              }
+            }}
+            aria-label="Mở trình phát nhạc"
+            className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#b65d7d] to-[#e8a7bf] text-white shadow-lg ring-2 ring-white/80 transition-transform hover:scale-105 focus-visible:outline-none"
+          >
+            <Music className={`h-6 w-6 ${isPlaying ? 'animate-bounce' : ''}`} />
+            {isPlaying && (
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[9px] font-bold text-white shadow">
+                ♫
+              </span>
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Playlist & Player Modal */}
       {isOpen && (
