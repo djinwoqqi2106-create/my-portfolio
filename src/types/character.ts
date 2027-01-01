@@ -6,7 +6,8 @@ export type CharacterCategory =
   | 'Trung Quốc'
   | 'Boy phố'
   | 'Không danh phận'
-  | 'Việt Nam';
+  | 'Việt Nam'
+  | 'Khác';
 
 export interface CharacterProfile {
   id: string;

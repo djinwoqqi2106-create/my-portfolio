@@ -19,9 +19,17 @@ export function WelcomePage({ onEnter }: WelcomePageProps) {
 
   const handleOpenClick = () => {
     setIsOpening(true);
+    try {
+      const audioEl = document.querySelector('audio');
+      if (audioEl) {
+        audioEl.play().catch(() => {});
+      }
+    } catch {
+      // ignore
+    }
     setTimeout(() => {
       onEnter();
-    }, 720); // matches book opening animation duration
+    }, 720);
   };
 
   const handleCameraButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {

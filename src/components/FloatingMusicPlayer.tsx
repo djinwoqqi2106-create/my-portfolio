@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Disc3, Music, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { Disc3, Music, Pause, Play, Volume1, Volume2, X } from 'lucide-react';
 
 interface Song {
   id: string;
@@ -60,7 +60,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     Math.floor(Math.random() * SONGS.length)
   );
   const [isPlaying, setIsPlaying] = useState(true); // Auto-play active on start
-  const [isMuted, setIsMuted] = useState(false); // Unmuted by default
+  const [volume, setVolume] = useState<number>(0.8);
 
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -86,11 +86,29 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     setIsPlaying(true);
   };
 
+  const increaseVolume = () => {
+    const newVol = Math.min(1, Number((volume + 0.2).toFixed(1)));
+    setVolume(newVol);
+    const audio = audioRef.current;
+    if (audio) {
+      audio.volume = newVol;
+    }
+  };
+
+  const decreaseVolume = () => {
+    const newVol = Math.max(0, Number((volume - 0.2).toFixed(1)));
+    setVolume(newVol);
+    const audio = audioRef.current;
+    if (audio) {
+      audio.volume = newVol;
+    }
+  };
+
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.muted = isMuted;
+    audio.volume = volume;
     if (isPlaying) {
       audio.play().catch(() => {
         // Browser autoplay restriction fallback: play on first user interaction without changing song
@@ -111,7 +129,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     } else {
       audio.pause();
     }
-  }, [isPlaying, isMuted, currentSongIndex]);
+  }, [isPlaying, volume, currentSongIndex]);
 
   // Handle drag / touch movement
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -147,9 +165,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     setIsPlaying(!isPlaying);
   };
 
-  const toggleMute = () => {
-    setIsMuted(!isMuted);
-  };
+
 
   const selectSong = (index: number) => {
     setCurrentSongIndex(index);
@@ -183,17 +199,22 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
             onClick={() => {
               if (!isDragging) {
                 setIsOpen(true);
+                const audio = audioRef.current;
+                if (audio) {
+                  audio.play().catch(() => {});
+                }
               }
             }}
             aria-label="Mở trình phát nhạc"
-            className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#b65d7d] to-[#e8a7bf] text-white shadow-lg ring-2 ring-white/80 transition-transform hover:scale-105 focus-visible:outline-none"
+            className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#b65d7d] to-[#e8a7bf] text-white shadow-xl ring-4 ring-[#f43f5e]/40 transition-all hover:scale-110 focus-visible:outline-none animate-pulse"
           >
             <Music className={`h-6 w-6 ${isPlaying ? 'animate-bounce' : ''}`} />
-            {isPlaying && (
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[9px] font-bold text-white shadow">
-                ♫
-              </span>
-            )}
+            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[10px] font-bold text-white shadow">
+              ♫
+            </span>
+            <span className="absolute right-16 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-[#552239] shadow-lg border border-[#edd3d9] pointer-events-none">
+              Bấm để bật nhạc 🎶
+            </span>
           </button>
         </div>
       )}
@@ -258,18 +279,29 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
                     )}
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    aria-label={isMuted ? 'Bật tiếng' : 'Tắt tiếng'}
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
-                      isMuted
-                        ? 'border-[#dfdad8] bg-white text-[#7a6b6f] hover:text-[#2e2429]'
-                        : 'border-[#c58297] bg-[#fff1f7] text-[#86405e]'
-                    }`}
-                  >
-                    {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={decreaseVolume}
+                      aria-label="Giảm âm lượng"
+                      title="Giảm âm lượng"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#dfdad8] bg-white text-[#7a6b6f] hover:text-[#2e2429] transition-colors"
+                    >
+                      <Volume1 className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={increaseVolume}
+                      aria-label="Tăng âm lượng"
+                      title="Tăng âm lượng"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#c58297] bg-[#fff1f7] text-[#86405e] hover:bg-[#ffe7f0] transition-colors"
+                    >
+                      <Volume2 className="h-4 w-4" />
+                    </button>
+                    <span className="text-xs font-semibold text-[#7a6b6f] ml-0.5 tabular-nums">
+                      {Math.round(volume * 100)}%
+                    </span>
+                  </div>
                 </div>
 
                 <span className="text-xs text-[#7a6b6f] tabular-nums">
@@ -297,7 +329,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
                     <span className="line-clamp-1 pr-2">
                       {idx + 1}. {song.title}
                     </span>
-                    {isSelected && isPlaying && !isMuted && (
+                    {isSelected && isPlaying && volume > 0 && (
                       <span className="flex h-2 w-2 rounded-full bg-[#b65d7d] animate-ping shrink-0" />
                     )}
                   </button>
