@@ -26,27 +26,32 @@ const SONGS: Song[] = [
   {
     id: 'song-4',
     title: 'No one noticed - The Marías',
-    localAudioUrl: '/assets/aistudio/c9b423108ddadd107d8a0315bd16fef3_ab56e0b7.mp4',
+    localAudioUrl: '/assets/aistudio/f42895e841d63a73387413220e43d475_f4def467.mp3',
   },
   {
     id: 'song-5',
     title: 'Mối quan hệ không tên 不知名关系 - Y55',
-    localAudioUrl: '/assets/aistudio/57950718b0efed42cafe78a82178b3cb_3f292b00.mp4',
+    localAudioUrl: '/assets/aistudio/57950718b0efed42cafe78a82178b3cb_c0011ba6.mp3',
   },
   {
     id: 'song-6',
     title: 'Qua ngày mai - Tiên Tiên',
-    localAudioUrl: '/assets/aistudio/ee4c540189515bd26699dbbcbb7a5faa_af9c668b.mp4',
+    localAudioUrl: '/assets/aistudio/77fda129bec1d4d75233b080df18cd43_bd638c39.mp3',
   },
   {
     id: 'song-7',
     title: 'Take care - Youz',
-    localAudioUrl: '/assets/aistudio/9d3f647247fb192dea01d0b7d3c1f06a_e90261c9.mp4',
+    localAudioUrl: '/assets/aistudio/6202cd020f2c08180e28043e93528e68_5e93dca0.mp3',
   },
   {
     id: 'song-8',
     title: 'Only you - Yebit',
-    localAudioUrl: '/assets/aistudio/c9b423108ddadd107d8a0315bd16fef3_ab56e0b7.mp4',
+    localAudioUrl: '/assets/aistudio/a494faba91e5a48a98e8015bbf8eba7c_fc125820.mp3',
+  },
+  {
+    id: 'song-9',
+    title: 'Tìm thấy nhau - SIVAN (do HoanVuu edit)',
+    localAudioUrl: '/assets/aistudio/9d3f647247fb192dea01d0b7d3c1f06a_892a3c82.mp3',
   },
 ];
 
