@@ -11,22 +11,22 @@ const SONGS: Song[] = [
   {
     id: 'song-1',
     title: 'Xóa đi 删掉 - Yên (Hứa Giai Hào)',
-    localAudioUrl: '/assets/aistudio/41c96c17c6c2549939e46bbd3e07214c_fb0f2237.mp4',
+    localAudioUrl: '/assets/aistudio/57950718b0efed42cafe78a82178b3cb_3f292b00.mp4',
   },
   {
     id: 'song-2',
     title: 'Đảo không người 无人之岛 - Nhậm Nhiên',
-    localAudioUrl: '/assets/aistudio/b3f8fdedadfc4164eaf188289634754d_6cc0447b.mp4',
+    localAudioUrl: '/assets/aistudio/ee4c540189515bd26699dbbcbb7a5faa_af9c668b.mp4',
   },
   {
     id: 'song-3',
     title: 'Phải lớn rồi - Orange',
-    localAudioUrl: '/assets/aistudio/c334abe6b1df264815adb9eed5c5aa40_5ee66177.mp4',
+    localAudioUrl: '/assets/aistudio/9d3f647247fb192dea01d0b7d3c1f06a_e90261c9.mp4',
   },
   {
     id: 'song-4',
     title: 'No one noticed - The Marías',
-    localAudioUrl: '/assets/aistudio/f42895e841d63a73387413220e43d475_1150e85f.mp4',
+    localAudioUrl: '/assets/aistudio/c9b423108ddadd107d8a0315bd16fef3_ab56e0b7.mp4',
   },
   {
     id: 'song-5',
@@ -41,12 +41,12 @@ const SONGS: Song[] = [
   {
     id: 'song-7',
     title: 'Take care - Youz',
-    localAudioUrl: '/assets/aistudio/6202cd020f2c08180e28043e93528e68_d46c4798.mp4',
+    localAudioUrl: '/assets/aistudio/9d3f647247fb192dea01d0b7d3c1f06a_e90261c9.mp4',
   },
   {
     id: 'song-8',
     title: 'Only you - Yebit',
-    localAudioUrl: '/assets/aistudio/a494faba91e5a48a98e8015bbf8eba7c_3f06c395.mp4',
+    localAudioUrl: '/assets/aistudio/c9b423108ddadd107d8a0315bd16fef3_ab56e0b7.mp4',
   },
 ];
 
