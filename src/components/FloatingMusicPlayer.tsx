@@ -54,13 +54,49 @@ interface FloatingMusicPlayerProps {
   showButton?: boolean;
 }
 
+const STORAGE_SONG_INDEX_KEY = 'omeomeo_music_song_index_v1';
+const STORAGE_IS_PLAYING_KEY = 'omeomeo_music_is_playing_v1';
+const STORAGE_VOLUME_KEY = 'omeomeo_music_volume_v1';
+
 export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [currentSongIndex, setCurrentSongIndex] = useState<number>(() =>
-    Math.floor(Math.random() * SONGS.length)
-  );
-  const [isPlaying, setIsPlaying] = useState(true); // Auto-play active on start
-  const [volume, setVolume] = useState<number>(0.8);
+  const [currentSongIndex, setCurrentSongIndex] = useState<number>(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_SONG_INDEX_KEY);
+      if (saved !== null) {
+        const parsed = parseInt(saved, 10);
+        if (!isNaN(parsed) && parsed >= 0 && parsed < SONGS.length) return parsed;
+      }
+    } catch {}
+    return Math.floor(Math.random() * SONGS.length);
+  });
+
+  const [isPlaying, setIsPlaying] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_IS_PLAYING_KEY);
+      if (saved !== null) return saved === 'true';
+    } catch {}
+    return true;
+  });
+
+  const [volume, setVolume] = useState<number>(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_VOLUME_KEY);
+      if (saved !== null) {
+        const parsed = parseFloat(saved);
+        if (!isNaN(parsed) && parsed >= 0 && parsed <= 1) return parsed;
+      }
+    } catch {}
+    return 0.8;
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_SONG_INDEX_KEY, String(currentSongIndex));
+      window.localStorage.setItem(STORAGE_IS_PLAYING_KEY, String(isPlaying));
+      window.localStorage.setItem(STORAGE_VOLUME_KEY, String(volume));
+    } catch {}
+  }, [currentSongIndex, isPlaying, volume]);
 
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -213,7 +249,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
         preload="auto"
         onEnded={playNextSong}
         onError={() => {
-          playNextSong();
+          // Do not skip song on error, let audio play/retry or wait for user interaction
         }}
       />
 
