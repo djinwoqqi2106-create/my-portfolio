@@ -213,19 +213,8 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
   };
 
   const selectSong = (index: number) => {
-    if (index === currentSongIndex) {
-      const newPlaying = !isPlaying;
-      setIsPlaying(newPlaying);
-      const audio = audioRef.current;
-      if (audio) {
-        if (newPlaying) {
-          audio.play().catch(() => {});
-        } else {
-          audio.pause();
-        }
-      }
-      return;
-    }
+    setCurrentSongIndex(index);
+    setIsPlaying(true);
 
     const audio = audioRef.current;
     if (audio) {
@@ -233,11 +222,10 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
       audio.currentTime = 0;
       audio.src = SONGS[index].localAudioUrl;
       audio.load();
+      audio.muted = false;
+      audio.volume = volume;
       audio.play().catch(() => {});
     }
-
-    setCurrentSongIndex(index);
-    setIsPlaying(true);
   };
 
   return (
