@@ -10,6 +10,31 @@ interface CharacterCardProps {
   onToggleFavorite: (id: string) => void;
 }
 
+const SOFT_PINK_IDS = new Set([
+  'akhmiran',
+  'ta-lam-xuyen',
+  'co-han-chau',
+  'giang-chuoc',
+  'dang-nguyen-bao-khang',
+  'hua-chieu',
+  'tan-du-tham',
+  'luc-minh-phong',
+  'nghiem-gia-khiem',
+  'to-nhat-kien',
+  'thuong-tan',
+  'vuong-hanh-minh',
+  'cao-dinh-triet',
+  'tham-hoai',
+  'luc-tri',
+  'do-gia-lam',
+  'trinh-duy-tung',
+  'dang-hoang-minh-quan',
+  'vu-tuan-anh',
+  'tong-hai-dang',
+  'nguyen-le-duy-bao',
+  'le-quoc-hai-anh',
+]);
+
 export function CharacterCard({
   character,
   isFavorite,
@@ -19,12 +44,15 @@ export function CharacterCard({
 }: CharacterCardProps) {
   const [imageError, setImageError] = useState(false);
   const [heartPulseKey, setHeartPulseKey] = useState(0);
+  const isSoftPink = SOFT_PINK_IDS.has(character.id);
 
   return (
     <article
       className={`group relative flex flex-col overflow-hidden rounded-[20px] bg-[#fffaf4] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:scale-[0.99] ${
         isSelected
           ? 'ring-2 ring-[#c58297] border border-[#c58297]'
+          : isSoftPink
+          ? 'border-2 border-[#f472b6]/70 shadow-sm bg-[#fff5f8]/30'
           : 'border border-[#edd3d9] hover:border-[#d59fb1]'
       }`}
     >

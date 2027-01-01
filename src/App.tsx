@@ -274,6 +274,7 @@ export default function App() {
             characters={allCharacters}
             onSelectCharacter={(id) => setOpenedCharacterId(id)}
             onOpenMoodModal={() => setIsMoodModalOpen(true)}
+            onOpenQrModal={() => setIsQrModalOpen(true)}
           />
         ) : (
           <>
@@ -500,58 +501,6 @@ export default function App() {
           )}
         </section>
 
-        {/* Updated "Tìm bọn tui ở" Section */}
-        <section
-          id="huong-dan"
-          aria-labelledby="guide-heading"
-          className="mb-14 border-t border-[#dfdad8] pt-10"
-        >
-          <div className="flex flex-col gap-4 max-w-xl">
-            <h3
-              id="guide-heading"
-              className="text-lg sm:text-xl font-bold tracking-tight text-[#2e2429]"
-            >
-              Tìm bọn tui ở
-            </h3>
-
-            <ul className="space-y-3 text-sm font-medium text-[#552239]">
-              <li>
-                <a
-                  href="https://www.facebook.com/o.luoi.cua.2.con.meo?rdid=s2qgmAou61Ayyfd6&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Ffht8Hnxf%2F#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[#b65d7d] hover:underline underline-offset-4 transition-colors"
-                >
-                  <span className="text-xs text-[#7a6b6f]">1.</span>
-                  <span>Ổ lười của 2 con meo</span>
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://ngl.link/2conmeobeovaom/pix"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[#b65d7d] hover:underline underline-offset-4 transition-colors"
-                >
-                  <span className="text-xs text-[#7a6b6f]">2.</span>
-                  <span>Bài đăng ẩn danh</span>
-                </a>
-              </li>
-
-              <li>
-                <button
-                  type="button"
-                  onClick={() => setIsQrModalOpen(true)}
-                  className="inline-flex items-center gap-2 text-left hover:text-[#b65d7d] hover:underline underline-offset-4 transition-colors focus-visible:outline-none"
-                >
-                  <span className="text-xs text-[#7a6b6f]">3.</span>
-                  <span>gửi hạt mèo ở đâyy</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-        </section>
           </>
         )}
       </main>

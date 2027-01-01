@@ -117,8 +117,13 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
 
   const activeSong = SONGS[currentSongIndex];
 
-  const playNextSong = () => {
-    const nextIndex = (currentSongIndex + 1) % SONGS.length;
+  const playRandomNextSong = () => {
+    if (SONGS.length <= 1) return;
+    let nextIndex;
+    do {
+      nextIndex = Math.floor(Math.random() * SONGS.length);
+    } while (nextIndex === currentSongIndex);
+
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
@@ -146,13 +151,25 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     }
   };
 
+  // 1. Handle volume changes smoothly without reloading audio or resetting playback
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.volume = volume;
+    }
+  }, [volume]);
+
+  // 2. Handle song changes and play/pause state
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     audio.volume = volume;
-    audio.src = activeSong.localAudioUrl;
-    audio.load();
+    const targetSrc = activeSong.localAudioUrl;
+    if (!audio.src.endsWith(targetSrc) && !audio.src.includes(targetSrc)) {
+      audio.src = targetSrc;
+      audio.load();
+    }
 
     if (isPlaying) {
       audio.play().catch(() => {
@@ -172,7 +189,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     } else {
       audio.pause();
     }
-  }, [isPlaying, volume, currentSongIndex, activeSong]);
+  }, [isPlaying, currentSongIndex, activeSong]);
 
   // Handle drag / touch movement
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -240,7 +257,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
         ref={audioRef}
         src={activeSong.localAudioUrl}
         preload="auto"
-        onEnded={playNextSong}
+        onEnded={playRandomNextSong}
         onError={() => {
           // Do not skip song on error, let audio play/retry or wait for user interaction
         }}

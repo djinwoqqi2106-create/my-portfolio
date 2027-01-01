@@ -52,7 +52,7 @@ export function WelcomeBulletinModal({ isOpen, onClose }: WelcomeBulletinModalPr
             Chào mừng các sen đã chính thức bước vào Ổ Meo Meo!! 🐾
           </p>
           <p>
-            Hôm nay Meo Tổng đã chuẩn bị sẵn rất nhiều hồ sơ cực kỳ đáng yêu, ngọt ngào cũng như hàng loạt bất ngờ đang chờ các sen khám phá.
+            Mọi người để ý hồ sơ nhân vật màu hồng là chưa có link, màu trắng là có link rùi nhaa.
           </p>
           <p className="italic text-xs bg-white/60 p-3 rounded-xl border border-amber-300/50">
             "Trước khi noti char, mọi người nhớ bấm vào full plot để có trải nghiệm tốt nhất trước khi nhập vai nháa!!"

@@ -26,6 +26,31 @@ interface CharacterProfileModalProps {
 
 const CLOSE_DURATION_MS = 180;
 
+const SOFT_PINK_IDS = new Set([
+  'akhmiran',
+  'ta-lam-xuyen',
+  'co-han-chau',
+  'giang-chuoc',
+  'dang-nguyen-bao-khang',
+  'hua-chieu',
+  'tan-du-tham',
+  'luc-minh-phong',
+  'nghiem-gia-khiem',
+  'to-nhat-kien',
+  'thuong-tan',
+  'vuong-hanh-minh',
+  'cao-dinh-triet',
+  'tham-hoai',
+  'luc-tri',
+  'do-gia-lam',
+  'trinh-duy-tung',
+  'dang-hoang-minh-quan',
+  'vu-tuan-anh',
+  'tong-hai-dang',
+  'nguyen-le-duy-bao',
+  'le-quoc-hai-anh',
+]);
+
 export function CharacterProfileModal({
   character,
   totalCount,
@@ -45,6 +70,7 @@ export function CharacterProfileModal({
   const [isClosing, setIsClosing] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [heartPulseKey, setHeartPulseKey] = useState(0);
+  const isSoftPink = renderedCharacter ? SOFT_PINK_IDS.has(renderedCharacter.id) : false;
 
   // Manage smooth enter & exit lifecycle
   useEffect(() => {

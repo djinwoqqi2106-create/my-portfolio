@@ -6,6 +6,7 @@ interface AnnouncementViewProps {
   characters: CharacterProfile[];
   onSelectCharacter: (id: string) => void;
   onOpenMoodModal: () => void;
+  onOpenQrModal: () => void;
 }
 
 interface Announcement {
@@ -18,7 +19,7 @@ interface Announcement {
   doodle: string;
 }
 
-export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
+export function AnnouncementView({ onOpenMoodModal, onOpenQrModal }: AnnouncementViewProps) {
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
 
   const announcements: Announcement[] = [
@@ -210,6 +211,71 @@ export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
           </button>
         </div>
       </div>
+
+      {/* "Tìm bọn tui ở" Section */}
+      <section
+        id="huong-dan"
+        aria-labelledby="guide-heading"
+        className="mt-8 rounded-[28px] border-2 border-[#edd3d9] bg-[#fffaf4] p-6 sm:p-8 shadow-[0_12px_35px_rgba(0,0,0,0.06)]"
+      >
+        <div className="flex flex-col gap-4">
+          <h3
+            id="guide-heading"
+            className="text-lg sm:text-xl font-bold tracking-tight text-[#2e2429]"
+          >
+            Tìm bọn tui ở
+          </h3>
+
+          <ul className="space-y-3 text-sm font-medium text-[#552239]">
+            <li>
+              <a
+                href="https://www.facebook.com/o.luoi.cua.2.con.meo?rdid=s2qgmAou61Ayyfd6&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Ffht8Hnxf%2F#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#b65d7d] hover:underline underline-offset-4 transition-colors"
+              >
+                <span className="text-xs text-[#7a6b6f]">1.</span>
+                <span>Ổ lười của 2 con meo</span>
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://ngl.link/2conmeobeovaom/pix"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#b65d7d] hover:underline underline-offset-4 transition-colors"
+              >
+                <span className="text-xs text-[#7a6b6f]">2.</span>
+                <span>Bài đăng ẩn danh</span>
+              </a>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                onClick={onOpenQrModal}
+                className="inline-flex items-center gap-2 text-left hover:text-[#b65d7d] hover:underline underline-offset-4 transition-colors focus-visible:outline-none"
+              >
+                <span className="text-xs text-[#7a6b6f]">3.</span>
+                <span>gửi hạt mèo ở đâyy</span>
+              </button>
+            </li>
+
+            <li>
+              <a
+                href="https://www.messenger.com/cm/5cWvRppHOF42U4BC/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#b65d7d] hover:underline underline-offset-4 transition-colors"
+              >
+                <span className="text-xs text-[#7a6b6f]">4.</span>
+                <span>Chat chít với bọn tui ở</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       {/* Cute Bottom Banner */}
       <div className="mt-6 rounded-2xl border border-[#edd3d9] bg-[#fffaf4] p-6 text-center shadow-sm flex flex-col items-center">
