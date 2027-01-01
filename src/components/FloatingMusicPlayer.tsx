@@ -11,17 +11,17 @@ const SONGS: Song[] = [
   {
     id: 'song-1',
     title: 'Xóa đi 删掉 - Yên (Hứa Giai Hào)',
-    localAudioUrl: '/assets/aistudio/57950718b0efed42cafe78a82178b3cb_3f292b00.mp4',
+    localAudioUrl: '/assets/aistudio/41c96c17c6c2549939e46bbd3e07214c_4ae4438b.mp3',
   },
   {
     id: 'song-2',
     title: 'Đảo không người 无人之岛 - Nhậm Nhiên',
-    localAudioUrl: '/assets/aistudio/ee4c540189515bd26699dbbcbb7a5faa_af9c668b.mp4',
+    localAudioUrl: '/assets/aistudio/b3f8fdedadfc4164eaf188289634754d_2b0bae56.mp3',
   },
   {
     id: 'song-3',
     title: 'Phải lớn rồi - Orange',
-    localAudioUrl: '/assets/aistudio/9d3f647247fb192dea01d0b7d3c1f06a_e90261c9.mp4',
+    localAudioUrl: '/assets/aistudio/c334abe6b1df264815adb9eed5c5aa40_e0fa4759.mp3',
   },
   {
     id: 'song-4',
