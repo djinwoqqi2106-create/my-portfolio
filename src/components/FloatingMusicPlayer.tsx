@@ -164,14 +164,30 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
   };
 
   const togglePlay = () => {
-    setIsPlaying(!isPlaying);
+    const newPlaying = !isPlaying;
+    setIsPlaying(newPlaying);
+    const audio = audioRef.current;
+    if (audio) {
+      if (newPlaying) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    }
   };
-
-
 
   const selectSong = (index: number) => {
     if (index === currentSongIndex) {
-      setIsPlaying(!isPlaying);
+      const newPlaying = !isPlaying;
+      setIsPlaying(newPlaying);
+      const audio = audioRef.current;
+      if (audio) {
+        if (newPlaying) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      }
       return;
     }
 
@@ -179,6 +195,9 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     if (audio) {
       audio.pause();
       audio.currentTime = 0;
+      audio.src = SONGS[index].localAudioUrl;
+      audio.load();
+      audio.play().catch(() => {});
     }
 
     setCurrentSongIndex(index);
@@ -194,7 +213,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
         preload="auto"
         onEnded={playNextSong}
         onError={() => {
-          // Do not jump song on load error
+          playNextSong();
         }}
       />
 
