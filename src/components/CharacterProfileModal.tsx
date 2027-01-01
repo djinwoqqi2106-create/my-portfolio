@@ -230,15 +230,17 @@ export function CharacterProfileModal({
                   <p className="text-sm font-semibold text-[#552239]">
                     Tin nhắn mở đầu
                   </p>
-                  <a
-                    href={renderedCharacter.plotUrl || 'https://www.facebook.com/share/p/1FhowAv4HC/'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#edd3d9] bg-[#f8f2f0] px-3.5 py-1.5 text-xs font-semibold text-[#86405e] transition-colors hover:border-[#c58297] hover:bg-[#fff1f7] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c58297]"
-                  >
-                    <span>plot</span>
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+                  {renderedCharacter.plotUrl && (
+                    <a
+                      href={renderedCharacter.plotUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#edd3d9] bg-[#f8f2f0] px-3.5 py-1.5 text-xs font-semibold text-[#86405e] transition-colors hover:border-[#c58297] hover:bg-[#fff1f7] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c58297]"
+                    >
+                      <span>plot</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
 
                 <div className="diary-lined-note rounded-2xl border border-[#edd3d9] px-5 py-4 text-[0.95rem] leading-[1.85] text-[#2e2429] whitespace-pre-line">

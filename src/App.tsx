@@ -6,6 +6,7 @@ import { CharacterCard } from './components/CharacterCard';
 import { CharacterProfileModal } from './components/CharacterProfileModal';
 import { DiaryHero } from './components/DiaryHero';
 import { FloatingMusicPlayer } from './components/FloatingMusicPlayer';
+import { GlobalFallingEffects } from './components/GlobalFallingEffects';
 import { MoodCharacterModal } from './components/MoodCharacterModal';
 import { WelcomeBulletinModal } from './components/WelcomeBulletinModal';
 import { WelcomePage } from './components/WelcomePage';
@@ -195,7 +196,8 @@ export default function App() {
   return (
     <>
       {!isEntered && <WelcomePage onEnter={handleEnterDiary} />}
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col relative isolate">
+        <GlobalFallingEffects />
         {/* Top Navigation Bar with Thông báo từ Meo Tổng, Tập đoàn Meo Thị, Yêu thích */}
       <header className="sticky top-0 z-40 border-b border-[#dfdad8] bg-[#f8f2f0]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">

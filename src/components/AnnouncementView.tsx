@@ -1,4 +1,5 @@
-import { Cat, Heart, Pin, Sparkles, Bell } from 'lucide-react';
+import { useState } from 'react';
+import { Cat, Heart, Pin, Sparkles, Bell, X } from 'lucide-react';
 import type { CharacterProfile } from '../types/character';
 
 interface AnnouncementViewProps {
@@ -7,8 +8,20 @@ interface AnnouncementViewProps {
   onOpenMoodModal: () => void;
 }
 
+interface Announcement {
+  id: number;
+  title: string;
+  content: string;
+  date: string;
+  color: string;
+  pinColor: string;
+  doodle: string;
+}
+
 export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
-  const announcements = [
+  const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
+
+  const announcements: Announcement[] = [
     {
       id: 1,
       title: '🐾 Thông báo khẩn từ Meo Tổng',
@@ -64,7 +77,7 @@ export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
           <Cat className="w-7 h-7 text-[#b65d7d]" />
         </h2>
         <p className="mt-2 text-sm text-[#7a6b6f] max-w-lg mx-auto">
-          Luôn cập nhật những thông báo, thông tin mới nhất từ meo meo tới các tình iu
+          Luôn cập nhật những thông báo, thông tin mới nhất từ meo meo tới các tình iu (Bấm vào khung thông báo để phóng to đọc rõ hơn nhé!)
         </p>
       </div>
 
@@ -73,7 +86,8 @@ export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
         {announcements.map((item, idx) => (
           <div
             key={item.id}
-            className={`relative rounded-2xl border-2 p-6 sm:p-7 shadow-[0_12px_30px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(0,0,0,0.12)] overflow-hidden ${
+            onClick={() => setSelectedAnnouncement(item)}
+            className={`relative rounded-2xl border-2 p-6 sm:p-7 shadow-[0_12px_30px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(0,0,0,0.12)] cursor-pointer overflow-hidden group ${
               item.color
             } ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
           >
@@ -86,8 +100,8 @@ export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
             </div>
 
             <div className="flex items-center justify-between mb-3 pt-3 border-b border-black/10 pb-2">
-              <h3 className="text-base sm:text-lg font-bold tracking-tight">
-                {item.title}
+              <h3 className="text-base sm:text-lg font-bold tracking-tight group-hover:underline">
+                {item.title} 🔍
               </h3>
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/70 shadow-xs">
                 {item.date}
@@ -112,7 +126,63 @@ export function AnnouncementView({ onOpenMoodModal }: AnnouncementViewProps) {
         ))}
       </div>
 
-      {/* Mood Character Recommendation Widget (Replacing Character of the Day) */}
+      {/* Expanded Announcement Modal (Zoomed in on click) */}
+      {selectedAnnouncement && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2e2429]/65 p-4 backdrop-blur-xs animate-modal-backdrop-in"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setSelectedAnnouncement(null)}
+        >
+          <div
+            className={`relative flex w-full max-w-lg flex-col overflow-hidden rounded-[28px] border-4 p-8 shadow-2xl animate-modal-panel-in ${selectedAnnouncement.color}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Realistic Adhesive Tape at Top */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-6 bg-white/50 border-b border-white/80 shadow-xs backdrop-blur-xs transform -rotate-1" />
+
+            {/* Cute Pin Icon */}
+            <div className="absolute top-3 right-4 flex items-center justify-center w-8 h-8 rounded-full bg-white shadow-md border border-black/10">
+              <Pin className={`w-4 h-4 fill-current ${selectedAnnouncement.pinColor}`} />
+            </div>
+
+            <div className="flex items-center justify-between pb-4 border-b border-black/10 pt-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/70 shadow-xs">
+                  {selectedAnnouncement.date}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedAnnouncement(null)}
+                aria-label="Đóng"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/70 hover:bg-white transition-colors text-[#2e2429] shadow-xs"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-4">
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight">
+                {selectedAnnouncement.title}
+              </h3>
+              <p className="text-base sm:text-lg leading-relaxed opacity-95">
+                {selectedAnnouncement.content}
+              </p>
+            </div>
+
+            <div className="mt-8 flex items-center justify-between pt-4 border-t border-black/10 text-sm font-semibold opacity-90">
+              <span className="font-mono">{selectedAnnouncement.doodle}</span>
+              <div className="flex items-center gap-2">
+                <span>Meo Tổng 🐾</span>
+                <Heart className="w-4 h-4 fill-current text-rose-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mood Character Recommendation Widget */}
       <div className="mt-12 rounded-[28px] border-2 border-[#edd3d9] bg-[#fffaf4] p-6 sm:p-8 shadow-[0_12px_35px_rgba(0,0,0,0.06)] relative overflow-hidden text-center">
         {/* Decorative background sparkles */}
         <div className="absolute top-3 right-4 text-pink-300 opacity-60 pointer-events-none animate-pulse">✨</div>

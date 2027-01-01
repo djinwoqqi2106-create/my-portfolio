@@ -109,6 +109,8 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     if (!audio) return;
 
     audio.volume = volume;
+    audio.load();
+
     if (isPlaying) {
       audio.play().catch(() => {
         // Browser autoplay restriction fallback: play on first user interaction without changing song
