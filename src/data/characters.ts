@@ -50,11 +50,13 @@ export const DEFAULT_CHARACTERS: CharacterProfile[] = [
     image: '/assets/aistudio/984070131_122116440747571042_5482023011756572667_n_ad4dcd3a.jpg',
     fallbackGradient: 'from-[#f5d5e0] via-[#f9e6dc] to-[#ecd2da]',
     plotUrl: 'https://www.facebook.com/o.luoi.cua.2.con.meo/posts/pfbid0XmWx85ngXNcDFkW7TT6ZL47tZ4dootNdEH5LcKwwmDYAQwJJNB3UaZxFHfUaojCXl',
+    longResponseUrl: 'https://aistudio.google.com/app/prompts/1-U4xx9X0nQraMB-7_wxsA4Eb82FUvBKd?usp=sharing',
+    longResponseLabel: 'Link',
   },
   {
     id: 'huynh-bao-khanh',
-    name: 'Huỳnh Bảo Khanh',
-    characterName: 'Huỳnh Bảo Khanh',
+    name: 'Nguyễn Bảo Khanh',
+    characterName: 'Nguyễn Bảo Khanh',
     category: ['Ngược', 'Không danh phận'],
     mood: 'BG, ngược user, thiếu gia ăn chơi x Cô gái bị số phận ruồng bỏ',
     openingMessage:
@@ -63,6 +65,8 @@ export const DEFAULT_CHARACTERS: CharacterProfile[] = [
     image: '/assets/aistudio/982426550_122116447035571042_6537651902446615856_n_59570089.jpg',
     fallbackGradient: 'from-[#f5d5e0] via-[#f9e6dc] to-[#ecd2da]',
     plotUrl: 'https://www.facebook.com/o.luoi.cua.2.con.meo/posts/pfbid02XUG6Aqe8QfrQjP6UhP2JYMFMkcADXimQvASWz2bBVqHGPVCJDRxdzhiMGftdUHX9l',
+    longResponseUrl: 'https://aistudio.google.com/app/prompts/1hnHtppH39cWTVo4pXYE5N7ph8dqmWAxz?usp=sharing',
+    longResponseLabel: 'Link',
   },
   {
     id: 'hoang-nguyen-khanh',

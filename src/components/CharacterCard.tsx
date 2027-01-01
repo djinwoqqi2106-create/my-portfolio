@@ -12,7 +12,6 @@ interface CharacterCardProps {
 
 const SOFT_PINK_IDS = new Set([
   'akhmiran',
-  'ta-lam-xuyen',
   'co-han-chau',
   'giang-chuoc',
   'dang-nguyen-bao-khang',
