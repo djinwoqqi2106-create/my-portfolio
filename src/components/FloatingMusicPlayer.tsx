@@ -76,12 +76,13 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
 
   const activeSong = SONGS[currentSongIndex];
 
-  const playRandomNextSong = () => {
-    if (SONGS.length <= 1) return;
-    let nextIndex;
-    do {
-      nextIndex = Math.floor(Math.random() * SONGS.length);
-    } while (nextIndex === currentSongIndex);
+  const playNextSong = () => {
+    const nextIndex = (currentSongIndex + 1) % SONGS.length;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
     setCurrentSongIndex(nextIndex);
     setIsPlaying(true);
   };
@@ -109,16 +110,15 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     if (!audio) return;
 
     audio.volume = volume;
+    audio.src = activeSong.localAudioUrl;
     audio.load();
 
     if (isPlaying) {
       audio.play().catch(() => {
-        // Browser autoplay restriction fallback: play on first user interaction without changing song
+        // Browser autoplay restriction fallback: play on first user interaction
         const handleFirstInteraction = () => {
           if (audio && isPlaying) {
-            audio.play().catch(() => {
-              // ignore if still blocked
-            });
+            audio.play().catch(() => {});
           }
           window.removeEventListener('click', handleFirstInteraction);
           window.removeEventListener('pointerdown', handleFirstInteraction);
@@ -131,7 +131,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
     } else {
       audio.pause();
     }
-  }, [isPlaying, volume, currentSongIndex]);
+  }, [isPlaying, volume, currentSongIndex, activeSong]);
 
   // Handle drag / touch movement
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -170,6 +170,17 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
 
 
   const selectSong = (index: number) => {
+    if (index === currentSongIndex) {
+      setIsPlaying(!isPlaying);
+      return;
+    }
+
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
     setCurrentSongIndex(index);
     setIsPlaying(true);
   };
@@ -181,7 +192,7 @@ export function FloatingMusicPlayer({ showButton = true }: FloatingMusicPlayerPr
         ref={audioRef}
         src={activeSong.localAudioUrl}
         preload="auto"
-        onEnded={playRandomNextSong}
+        onEnded={playNextSong}
         onError={() => {
           // Do not jump song on load error
         }}

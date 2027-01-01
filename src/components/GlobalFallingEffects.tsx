@@ -34,13 +34,13 @@ const PAWS: FallingPaw[] = [
 export function GlobalFallingEffects() {
   return (
     <div
-      className="cloud-fall-layer pointer-events-none fixed inset-0 w-full h-full -z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-0 w-full h-full z-30 overflow-hidden"
       aria-hidden="true"
     >
       <svg className="absolute w-0 h-0" aria-hidden="true">
         <defs>
           <linearGradient id="global-petal-pink" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ffe7f0" />
+            <stop offset="0%" stopColor="#ffb6c1" />
             <stop offset="100%" stopColor="#e8a7bf" />
           </linearGradient>
         </defs>
@@ -50,7 +50,7 @@ export function GlobalFallingEffects() {
         <svg
           key={`global-petal-${idx}`}
           viewBox="0 0 20 24"
-          className="cloud-fall-item w-4 h-[19px] opacity-75"
+          className="cloud-fall-item w-4 h-[19px] opacity-90 drop-shadow-xs"
           style={
             {
               '--x': petal.x,
@@ -71,7 +71,7 @@ export function GlobalFallingEffects() {
       {PAWS.map((paw, idx) => (
         <span
           key={`global-paw-${idx}`}
-          className="cloud-fall-item text-[#d77b9f]/70"
+          className="cloud-fall-item text-[#c55a7e]/85 drop-shadow-xs"
           style={
             {
               '--x': paw.x,
