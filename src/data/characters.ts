@@ -553,5 +553,8 @@ export const DEFAULT_CHARACTERS: CharacterProfile[] = [
     image: '/assets/aistudio/4ea870126cb3148004902a31ed0c88e1_5276ef6b.jpg',
     fallbackGradient: 'from-[#f5d5e0] via-[#f9e6dc] to-[#ecd2da]',
     plotUrl: 'https://www.facebook.com/share/v/1CRiY58buN/',
+    longResponseUrl:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221iNMlGdk72hNRy44Wf7ZiMD_vfPEoLeVl%22%5D,%22action%22:%22open%22,%22userId%22:%22113726788915999773775%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing',
+    longResponseLabel: 'Link',
   },
 ];

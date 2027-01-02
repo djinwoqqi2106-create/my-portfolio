@@ -46,7 +46,6 @@ const SOFT_PINK_IDS = new Set([
   'dang-hoang-minh-quan',
   'vu-tuan-anh',
   'tong-hai-dang',
-  'nguyen-le-duy-bao',
   'le-quoc-hai-anh',
 ]);
 
